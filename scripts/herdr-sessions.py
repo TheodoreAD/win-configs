@@ -88,9 +88,9 @@ def hc_call(*requests: tuple[str, Json]) -> list[Json]:
 def app_do(command: str, args: Json) -> Json:
     """Run a herdr-app command and return its JSON reply.
 
-    Waits LAUNCH_GAP afterwards: shells started in the same second race in the PowerShell
-    profile (Terminal-Icons rewrites its theme files on every import, and a second shell then
-    reads a half-written one: "Import-Clixml: Root element is missing").
+    Waits LAUNCH_GAP afterwards, so a profile that writes a shared file on start doesn't
+    race between shells started in the same second (seen with Terminal-Icons, since removed:
+    "Import-Clixml: Root element is missing").
     """
     proc = subprocess.run(
         ["herdr-app", "do", command, json.dumps(args)],
