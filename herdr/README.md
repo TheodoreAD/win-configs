@@ -81,8 +81,7 @@ herdr-app status
 What's in it and why:
 
 - **`"font": "CaskaydiaCove Nerd Font Mono"`, `"font_weight": 300`** — Cascadia shapes with
-  Nerd Font icons drawn by the font itself (Oh My Posh prompt, Terminal-Icons, the Claude status
-  line). Weight 300 uses the font's real Light face. Herdr falls back to its bundled JetBrains
+  Nerd Font icons drawn by the font itself (Oh My Posh prompt, the Claude status line). Weight 300 uses the font's real Light face. Herdr falls back to its bundled JetBrains
   Mono if the font name is wrong, and borrows glyphs the font lacks (e.g. `↻`) from other fonts.
 - **`"minimum_contrast": 1`** — leaves program colors as they are. Raise to `1.6` if some
   program's colors are unreadable on the theme.

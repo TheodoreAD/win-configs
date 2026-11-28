@@ -97,20 +97,12 @@ scoop hold CascadiaCode-NF CascadiaCode-NF-Mono
 #   editor: "CaskaydiaCove Nerd Font"
 #   terminal: "CaskaydiaCove NFM"
 # ============================================================================
-#                               Terminal Icons
-# ============================================================================
-Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Scope CurrentUser -Force
-Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
-Install-Module -Name Terminal-Icons -Repository PSGallery -Scope CurrentUser -Force
-# ============================================================================
 #                                 Oh My Posh
 # ============================================================================
 scoop install main/oh-my-posh
 # TODO: test more prompts from https://ohmyposh.dev/docs/themes
 # current theme: if_tea
 # other tested themes: atomic powerlevel10k_modern
-# Terminal-Icons must be installed from pwsh so it lands in PowerShell 7's own
-# module folder (Documents\PowerShell\Modules).
 # ============================================================================
 #                                    fnm
 # ============================================================================
@@ -135,9 +127,7 @@ if ($profileText -match [regex]::Escape("# Power User Profile")) {
     Write-Host "✅ Power User Profile block added to: $PROFILE"
 }
 # Windows PowerShell 5.1 has its own profile; make it load this one, so there's a
-# single file to maintain (the old 5.1 profile is kept as .bak). On a fresh machine
-# Terminal-Icons exists only for PowerShell 7, so 5.1 reports it missing; 5.1 isn't
-# used day to day, so that's left as is.
+# single file to maintain (the old 5.1 profile is kept as .bak).
 $Docs = [Environment]::GetFolderPath('MyDocuments')
 $Ps51Profile = "$Docs\WindowsPowerShell\Microsoft.PowerShell_profile.ps1"
 New-Item -ItemType Directory -Force (Split-Path $Ps51Profile) | Out-Null

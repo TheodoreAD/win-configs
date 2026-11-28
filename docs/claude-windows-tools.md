@@ -28,8 +28,7 @@ to remove them so the GNU tools would run instead. That was dropped on 2026-11-2
   shell and in your terminal.
 - Some removals backfired: `sort` became Windows' `sort.exe` (neither `Sort-Object` nor GNU
   sort), `ps`/`kill` became MSYS versions that only see MSYS processes, `man` disappeared.
-- PowerShell's object pipelines (`ls | where Length -gt 1MB | sort Length`) and Terminal-Icons
-  (icons in `Get-ChildItem` output) need the aliases.
+- PowerShell's object pipelines (`ls | where Length -gt 1MB | sort Length`) need the aliases.
 - `curl`, `wget` and `sc` aren't aliases in PowerShell 7 at all, so removing them did nothing.
 
 Rules that follow from this (also in the global instructions, power-user-linux-setup's

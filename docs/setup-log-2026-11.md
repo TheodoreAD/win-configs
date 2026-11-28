@@ -192,6 +192,18 @@ possible.
   `repo-tasks` provides `inv`/`invoke` (Invoke 3), and a second global invoke would shadow or be
   shadowed by it.
 
+## 2026-11-28: Terminal-Icons removed
+
+- **Why:** it rewrites its theme files (`%APPDATA%\powershell\Community\Terminal-Icons\*.xml`)
+  on every import, so shells started in the same second (a Herdr restore, several tabs at once)
+  read a half-written file: `Import-Clixml: Root element is missing.` It also cost ~0.6 s per new
+  tab (see 2026-11-22), and 5.1 reported it missing.
+- **What changed:** `Import-Module Terminal-Icons` is gone from `scripts/profile.ps1`, and `d`
+  shows folders in bold blue instead of with icons. `Uninstall-Module Terminal-Icons
+  -AllVersions` removed the module, and `%APPDATA%\powershell\Community` was deleted. The
+  README's install block went with it, including the NuGet provider and trusted-PSGallery lines,
+  which nothing else used.
+
 ## Open items
 
 - **Docker target** (above), once the Linux setup project (`power-user-linux-setup`) has run in
