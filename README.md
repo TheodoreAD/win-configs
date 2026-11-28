@@ -19,6 +19,7 @@ Also in this repo:
   scoop, Windows settings and removing superseded installs
 - **[scripts/](scripts/)** — `profile.ps1` (the PowerShell profile block),
   `claude-session-extract.py` (recover what past Claude Code sessions did),
+  `herdr-sessions.py` (save Herdr's spaces and Claude sessions, rebuild them after a restart),
   `check-readme-blocks.py` (check that the README's PowerShell blocks parse),
   `stage-hunks.py` (stage only some of a file's changes, for one commit per change),
   `set-refresh.py` (list or switch the display's refresh rate, e.g. 30 Hz on the desktop and

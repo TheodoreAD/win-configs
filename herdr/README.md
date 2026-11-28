@@ -121,6 +121,22 @@ Windows notes:
   never restarted either way: run `claude --continue` in the recovered pane to resume the last
   session in that folder. `restore_screen = true` in `%APPDATA%\herdr-core\config.toml` shows
   the lost program's last screen in the recovered shell's history.
+- **Getting spaces and Claude sessions back after a restart:** `scripts/herdr-sessions.py`.
+  `save` records every space, tab and split, and the Claude Code session in each pane (from
+  `~/.claude/sessions/<pid>.json`, matched to the pane through the process tree), in
+  `~/.local/state/herdr-sessions/snapshots/`. It only writes when something changed. `schedule`
+  registers a Task Scheduler task (`herdr-sessions-save`) that saves every 2 minutes, without
+  a window. After a restart, `restore --dry-run` shows what the newest snapshot from before
+  this boot had, and `restore` rebuilds it. Claude panes come back running
+  `claude --resume <id>` inside Herdr's usual shell, in the session's folder. Spaces still open
+  and sessions still running are skipped. Splits come back in the same order and direction,
+  but not at their saved sizes.
+
+  ```powershell
+  python scripts/herdr-sessions.py schedule          # once
+  python scripts/herdr-sessions.py restore --dry-run # after a restart
+  python scripts/herdr-sessions.py restore
+  ```
 
 ## Themes
 
