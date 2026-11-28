@@ -109,6 +109,18 @@ Windows notes:
   Tools that go through `~\scoop\shims` work anyway (the shims folder was already on PATH).
   For a genuinely new PATH entry: quit Herdr, end `herdr-core.exe` in Task Manager (this ends
   every running terminal and agent), start Herdr again.
+- **A Windows restart deletes every space** (herdr-core 0.1.22, seen 2026-11-28). Spaces, tabs
+  and splits are stored by herdr-core (`%LOCALAPPDATA%\herdr-core\default\docs.json`), and a
+  terminal with `keep` should come back after a reboot as a shell in its last folder. But
+  Windows shutdown ends the shells so that the core records them as normal exits (`exited`,
+  exit code 1, in `terminals.json`) rather than as lost. A normal exit closes the pane; once a
+  tab has no panes left it closes, and so does its space. The mods aren't involved: the exits
+  are in the core's own records, all within seconds of the shutdown starting. Before a restart,
+  run `hc server stop` from a terminal outside Herdr (WezTerm). It "parks kept terminals; next
+  core start gives them shells" (`hc --help`). Not yet tested across a real reboot. Agents are
+  never restarted either way: run `claude --continue` in the recovered pane to resume the last
+  session in that folder. `restore_screen = true` in `%APPDATA%\herdr-core\config.toml` shows
+  the lost program's last screen in the recovered shell's history.
 
 ## Themes
 
