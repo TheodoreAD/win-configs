@@ -5,11 +5,10 @@ Configurations for all manner of Windows system and software.
 Also in this repo:
 
 - **[claude/](claude/README.md)** — Claude Code global config and status line
-- **[herdr/](herdr/README.md)** — Herdr desktop app settings, Estro layout and mods
 - **[ssh/](ssh/config)** — `~/.ssh/config` template (see "Git over SSH" below)
 - **[skills/](skills/README.md)** — agent skills authored here, installed with `npx skills`
-  (Herdr remote setup with doctor/status; drive-salvage, which saves everything personal and
-  the game saves from a Windows install or drive before it goes)
+  (drive-salvage, which saves everything personal and the game saves from a Windows install or
+  drive before it goes)
 - **[git/gitattributes](git/gitattributes)** — line-ending template for repos
 - **[docs/claude-windows-tools.md](docs/claude-windows-tools.md)** — Claude Code's shell, the
   PowerShell profile, aliases and PATH order
@@ -19,7 +18,6 @@ Also in this repo:
   scoop, Windows settings and removing superseded installs
 - **[scripts/](scripts/)** — `profile.ps1` (the PowerShell profile block),
   `claude-session-extract.py` (recover what past Claude Code sessions did),
-  `herdr-sessions.py` (save Herdr's spaces and Claude sessions, rebuild them after a restart),
   `check-readme-blocks.py` (check that the README's PowerShell blocks parse),
   `stage-hunks.py` (stage only some of a file's changes, for one commit per change),
   `set-refresh.py` (list or switch the display's refresh rate, e.g. 30 Hz on the desktop and
@@ -147,7 +145,7 @@ Open a new `pwsh` tab: the Oh My Posh prompt should show icons, and `l` (GNU lon
 # ============================================================================
 #                                   Wezterm
 # ============================================================================
-# Fallback terminal. Herdr (see herdr/README.md) is the main terminal; WezTerm is
+# Fallback terminal. Herdr (see "Herdr" below) is the main terminal; WezTerm is
 # for when Herdr has to be closed: `scoop update pwsh` (run from powershell.exe),
 # Herdr updates or problems, restarting herdr-core. Starts pwsh in two side-by-side
 # panes, maximized. (Windows Terminal, built into Windows 11, would also do.)
@@ -289,7 +287,7 @@ scoop install main/fd
 scoop install main/jq
 scoop install main/ripgrep
 scoop install main/curl
-# Go: needed to build Herdr's Branch PR helper (see herdr/README.md)
+# Go: needed to build Herdr's Branch PR helper (see "Herdr" below)
 scoop install main/go
 # Claude Code, native installer (installs to ~\.local\bin\claude.exe, which the
 # Prerequisites put on PATH; updates itself in the background)
@@ -405,9 +403,21 @@ profile and the Unix tools: [docs/claude-windows-tools.md](docs/claude-windows-t
 
 ## Herdr
 
-The Herdr desktop app (terminals and agents), its settings, and the Estro layout with munza's
-mods and a GitHub issues panel, pinned to security-reviewed commits: see
-[herdr/README.md](herdr/README.md). Needs `pwsh`, the Nerd Fonts, `gh` and `go` from above.
+The Herdr desktop app (terminals and agents) is set up from power-user-linux-setup, on Linux and
+Windows alike: its settings, the Estro layout with munza's mods and a GitHub issues panel
+(pinned to security-reviewed commits), and the herdr-sessions mod, which brings spaces and
+Claude sessions back after a reboot. See its
+[docs/herdr.md](https://github.com/TheodoreAD/power-user-linux-setup/blob/master/docs/herdr.md).
+Needs `pwsh`, the Nerd Fonts, `gh`, `go` and `uv` from above. On Windows, install the app with
+herdr.dev's one-liner, start it once, then from a power-user-linux-setup checkout:
+
+```shell
+.venv\Scripts\inv.exe herdr.install-mods
+herdr-app do layout.switch '{"name":"estro"}'
+```
+
+Connecting another machine to Herdr over SSH is the `herdr-remote` skill, now in
+[agent-skills](https://github.com/TheodoreAD/agent-skills).
 
 ## Git defaults
 
@@ -480,4 +490,4 @@ fnm install --lts; fnm default lts-latest
 ```
 
 Herdr updates itself. Its shipped layouts and mods are restored on every start; the munza and
-jankeesvw mods are updated by hand (see [herdr/README.md](herdr/README.md)).
+jankeesvw mods are updated from power-user-linux-setup (see "Herdr" above).

@@ -5,7 +5,7 @@ executed). Blocks meant for bash (e.g. the WSL steps) fail to parse; mark those 
 they're skipped.
 
 Usage, from the repo root:
-  uv run python scripts/check-readme-blocks.py README.md herdr/README.md claude/README.md docs/*.md
+  uv run python scripts/check-readme-blocks.py README.md claude/README.md docs/*.md
 """
 
 import glob

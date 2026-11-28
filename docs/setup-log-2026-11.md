@@ -1,8 +1,9 @@
 # Setup log, November 2026
 
 What was changed on the first machine set up this way, during Claude Code sessions from
-2026-11-22 to 2026-11-25, in order, with the reasons. The README and the `claude/`, `herdr/`,
-`ssh/` and `git/` folders hold the resulting setup; this log keeps the process and the decisions.
+2026-11-22 to 2026-11-25, in order, with the reasons. The README and the `claude/`, `ssh/` and
+`git/` folders hold the resulting setup (Herdr's moved to power-user-linux-setup on 2026-11-28);
+this log keeps the process and the decisions.
 
 ## 2026-11-22: PowerShell 7, Claude Code, scoop
 
@@ -75,7 +76,9 @@ What was changed on the first machine set up this way, during Claude Code sessio
   445 changed files; drawing all rows exceeded Herdr's render time limit).
 - **Planning only**: rebuild vs fork munza (fork), a professional layout with a Python
   integrations server, how to avoid per-refresh `git`/`gh` processes, and a Herdr TUI
-  orchestrator setup. Summarised under "Ideas, not built" in `herdr/README.md`.
+  orchestrator setup. Summarised under "Ideas, not built" in `herdr/README.md`, which moved to
+  power-user-linux-setup on 2026-11-28 (its plan `2026-11-28-herdr-moves-here-from-win-configs.md`
+  carries those ideas now).
 
 ## 2026-11-23: git over SSH
 
@@ -208,6 +211,7 @@ possible.
 
 - **Docker target** (above), once the Linux setup project (`power-user-linux-setup`) has run in
   WSL.
-- **Herdr follow-up plan:** see "Follow-up plan" in `herdr/README.md`.
+- **Herdr follow-up plan:** moved with the rest of Herdr to power-user-linux-setup on 2026-11-28
+  (`docs/herdr.md` and its plans).
 - **Apps outside scoop, Windows settings, superseded installs:** see
   `docs/plan-apps-and-settings.md`.
