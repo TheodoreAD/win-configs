@@ -267,6 +267,13 @@ scoop install main/uv
 # "uv data moved under scoop" in docs/setup-log-2026-11.md for moving it.
 uv python install 3.11 3.12 3.13
 uv python install 3.14 --default
+# UTF-8 mode for every Python on the machine. Windows hands Python the ANSI code page
+# (cp1252) as its default encoding, whatever the shell, so a script that reads a file
+# or a subprocess's output without naming an encoding misreads UTF-8, and printing
+# to a pipe fails on any non-cp1252 character. UTF-8 mode is the default from Python
+# 3.15 (PEP 686); this brings 3.11-3.14 forward. It's a backstop, not a fix: errors
+# stay strict, and scripts meant for other machines must still name their encodings.
+[Environment]::SetEnvironmentVariable("PYTHONUTF8", "1", "User")
 # Global invoke comes with repo-tasks (the task collection the personal repos share);
 # don't also `uv tool install invoke`, or two inv.exe end up on PATH.
 uv tool install --with-executables-from invoke 'repo-tasks @ git+https://github.com/TheodoreAD/repo-tasks'
