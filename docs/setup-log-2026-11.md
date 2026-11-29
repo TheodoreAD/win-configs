@@ -207,6 +207,19 @@ possible.
   README's install block went with it, including the NuGet provider and trusted-PSGallery lines,
   which nothing else used.
 
+## 2026-11-29: Global gitignore and Python UTF-8 mode
+
+- **Global gitignore:** `~/.config/git/ignore` existed, but nothing installed it. It's now
+  `git/ignore` in this repo, copied by the README's "Git defaults" block. It holds Claude Code's
+  `.claude/settings.local.json` and `.claude/worktrees/`. A line with a backslash was dropped
+  because it matched nothing.
+- **`PYTHONUTF8=1` user-wide:** Python on Windows took cp1252 as its default encoding, so code
+  that didn't name an encoding misread UTF-8, and printing `→` to a pipe raised
+  `UnicodeEncodeError`. Between 2026-11-27 and 2026-11-29 that crashed scripts in five sessions
+  across three repos. Claude Code's shell sets `PYTHONIOENCODING`, which covers printing but not
+  reading. Set in the README's "Python & UV" block. Verified: with `PYTHONIOENCODING` removed,
+  `locale.getpreferredencoding(False)` is `utf-8` and `print('→')` works.
+
 ## Open items
 
 - **Docker target** (above), once the Linux setup project (`power-user-linux-setup`) has run in
