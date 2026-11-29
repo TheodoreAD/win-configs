@@ -10,6 +10,7 @@ Also in this repo:
   (drive-salvage, which saves everything personal and the game saves from a Windows install or
   drive before it goes)
 - **[git/gitattributes](git/gitattributes)** — line-ending template for repos
+- **[git/ignore](git/ignore)** — the global gitignore (see "Git defaults" below)
 - **[docs/claude-windows-tools.md](docs/claude-windows-tools.md)** — Claude Code's shell, the
   PowerShell profile, aliases and PATH order
 - **[docs/setup-log-2026-11.md](docs/setup-log-2026-11.md)** — what was changed and why, in
@@ -438,6 +439,13 @@ git config --global core.autocrlf input
 git config --global url."git@github.com:".pushInsteadOf "https://github.com/"
 # gh clones over SSH (gh auth login sets this only if you picked SSH)
 gh config set git_protocol ssh
+# Global gitignore, for files any repo can grow (Claude Code's settings.local.json
+# and worktrees). ~/.config/git/ignore is git's default excludes file, so
+# core.excludesFile stays unset. Run from the root of this repo; it replaces the file.
+New-Item -ItemType Directory -Force "$HOME\.config\git" | Out-Null
+Copy-Item .\git\ignore "$HOME\.config\git\ignore"
+# Check: should print the rule from git/ignore
+git check-ignore -v --no-index .claude/worktrees/x
 ```
 
 Every repo also gets [git/gitattributes](git/gitattributes) as its `.gitattributes`, so line
