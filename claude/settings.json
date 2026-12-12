@@ -3,10 +3,14 @@
   "permissions": {
     "allow": [
       "WebSearch",
-      "PowerShell(uv run invoke *)"
-    ],
-    "ask": [
-      "WebFetch"
+      "PowerShell(uv run invoke *)",
+      "WebFetch(domain:code.claude.com)",
+      "WebFetch(domain:docs.claude.com)",
+      "WebFetch(domain:platform.claude.com)",
+      "WebFetch(domain:support.claude.com)",
+      "WebFetch(domain:claude.com)",
+      "WebFetch(domain:www.anthropic.com)",
+      "WebFetch(domain:anthropic.com)"
     ],
     "deny": [
       "Bash",

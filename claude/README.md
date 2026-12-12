@@ -71,6 +71,12 @@ Then quit Claude Code completely and start it again from a PowerShell 7 terminal
 - **`"allow": ["PowerShell(uv run invoke *)"]`** — runs project tasks without asking, in every
   repo that uses [Invoke](https://www.pyinvoke.org/). Kept here instead of in each repo's
   `settings.local.json`.
+- **`WebFetch(domain:…)` allows for the Claude and Anthropic sites, and no bare `"ask": ["WebFetch"]`**
+  (2026-12-12) — a matching `ask` rule prompts even when a more specific `allow` rule also matches
+  ("Rules are evaluated in order: deny, then ask, then allow", Claude Code's permissions page), so
+  with a blanket `ask` every "Yes, and don't ask again" for a domain was saved and never took
+  effect. Other sites still go through the permission mode (the auto-mode classifier here, a
+  prompt in manual mode). Add a domain here, not per repo, when it should be trusted everywhere.
 - **PowerShell 7 vs 5.1** — there's no setting for this. Claude Code uses `pwsh.exe` when it can
   find it and falls back to `powershell.exe`. It looks at startup, so after installing `pwsh`,
   restart Claude Code from a fresh terminal.
