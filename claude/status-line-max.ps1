@@ -12,6 +12,18 @@
 $raw = [Console]::In.ReadToEnd()
 $j = $raw | ConvertFrom-Json
 
+# The same input, kept for the Herdr session panel, which shows what only a status line is told:
+# the limits, the cost and how full the context is. A failed write must not show in the line.
+if ($j.session_id -match '^[A-Za-z0-9-]+$') {
+    try {
+        $snapshots = Join-Path ($env:XDG_CACHE_HOME ? $env:XDG_CACHE_HOME : "$HOME\.cache") 'claude-status'
+        $null = [IO.Directory]::CreateDirectory($snapshots)
+        $snapshot = Join-Path $snapshots "$($j.session_id).json"
+        [IO.File]::WriteAllText("$snapshot.tmp", $raw)
+        [IO.File]::Move("$snapshot.tmp", $snapshot, $true)
+    } catch {}
+}
+
 # ---------------------------------------------------------------- helpers
 
 $e = [char]27
