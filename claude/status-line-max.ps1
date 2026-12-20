@@ -24,6 +24,10 @@ if ($j.session_id -match '^[A-Za-z0-9-]+$') {
     } catch {}
 }
 
+# Inside a Herdr terminal the session panel shows all of this, so the line stays empty there.
+# CLAUDE_STATUSLINE=on shows it anyway, =off hides it everywhere.
+if ($env:CLAUDE_STATUSLINE -eq 'off' -or ($env:HC_TERMINAL_ID -and $env:CLAUDE_STATUSLINE -ne 'on')) { return }
+
 # ---------------------------------------------------------------- helpers
 
 $e = [char]27
