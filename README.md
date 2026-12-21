@@ -236,11 +236,12 @@ Continue installing tools:
 scoop install main/gh
 # Do this after the "Git over SSH" step; choose SSH as the git protocol
 gh auth login
-# Git identity, derived from the GitHub account (only if not set yet): the profile
-# name (or login), and the public profile email or else GitHub's noreply address
+# Git identity, derived from the GitHub account (only if not set yet): the login (never
+# the profile's real name, which would be stamped into every commit), and the public
+# profile email or else GitHub's noreply address
 $GhUser = gh api user | ConvertFrom-Json
 if (-not (git config --global user.name)) {
-    git config --global user.name ($GhUser.name ? $GhUser.name : $GhUser.login)
+    git config --global user.name $GhUser.login
 }
 if (-not (git config --global user.email)) {
     $NoReply = "$($GhUser.id)+$($GhUser.login)@users.noreply.github.com"
