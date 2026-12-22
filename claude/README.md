@@ -68,6 +68,12 @@ Then quit Claude Code completely and start it again from a PowerShell 7 terminal
   shell command Claude runs goes through PowerShell 7. The instructions' rule alone wasn't enough:
   Claude still used Bash when it judged it simpler. Only affects Windows: Claude Code inside WSL
   reads `~/.claude` in the Linux home, which is separate.
+- **`CLAUDE_CODE_SUBAGENT_MODEL` and `CLAUDE_CODE_SUBAGENT_EFFORT` in `env`** (2026-12-22) —
+  subagents run on Sonnet at medium effort instead of inheriting the session's model. Defaults only:
+  a model or effort named for one subagent still wins, which is why
+  `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` isn't set. The built-in Explore and Plan subagents ignore the
+  model one. The effort one needs Claude Code 2.1.315 or later. Linux gets the same two from
+  power-user-linux-setup's `setup.toml`.
 - **`"allow": ["PowerShell(uv run invoke *)"]`** — runs project tasks without asking, in every
   repo that uses [Invoke](https://www.pyinvoke.org/). Kept here instead of in each repo's
   `settings.local.json`.

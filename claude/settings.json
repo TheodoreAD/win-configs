@@ -34,6 +34,8 @@
     "command": "pwsh -NoProfile -NoLogo -File \"__HOME__/.claude/status-line-max.ps1\""
   },
   "env": {
-    "CLAUDE_CODE_USE_POWERSHELL_TOOL": "1"
+    "CLAUDE_CODE_USE_POWERSHELL_TOOL": "1",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet",
+    "CLAUDE_CODE_SUBAGENT_EFFORT": "medium"
   }
 }
