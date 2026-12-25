@@ -8,7 +8,8 @@ never edit or commit them, edit the source here and reinstall.
 - **[drive-salvage](drive-salvage/SKILL.md)** — save everything personal from a Windows install
   or drive before it goes. That covers personal files, the personal data apps keep in AppData,
   game saves with metadata (Ludusavi), and a software list. Then check that nothing personal
-  is left (`scripts/game-saves.py`, `scripts/personal-data.py`)
+  is left (`scripts/game-saves.py`, `scripts/personal-data.py`). It can also merge what was played and
+  browsed over the years into notes (`scripts/activity-history.py`)
 
 `herdr-remote` (a Linux machine's Herdr reaching this Windows machine and its WSL over SSH) moved
 to [agent-skills](https://github.com/TheodoreAD/agent-skills) on 2026-11-28, where every skill is

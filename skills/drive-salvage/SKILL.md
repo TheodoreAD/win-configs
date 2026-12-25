@@ -1,6 +1,6 @@
 ---
 name: drive-salvage
-description: Save everything personal from a Windows installation or drive before it goes, and keep game saves in a verified archive. Covers old system-drive copies kept as folders, other or offline disks, and this PC itself. It saves personal files, the personal data apps keep in AppData (chat history, unsaved notes, notebooks, mail, playlists, browser bookmarks and history), game saves with Ludusavi plus metadata on when and how each game was played, the old registry, and a list of the software that was installed. Software, drivers, Windows settings and credentials are not kept. Use this whenever the user wants to back up game saves, clean up or delete an old drive or a copy of one, retire or reinstall a Windows install, check that nothing personal is left before deleting, free disk space taken by old backups, find out what was on an old disk, or asks whether it's safe to delete an old folder, even if they don't name this skill.
+description: Save everything personal from a Windows installation or drive before it goes, and keep game saves in a verified archive. Covers old system-drive copies kept as folders, other or offline disks, and this PC itself. It saves personal files, the personal data apps keep in AppData (chat history, unsaved notes, notebooks, mail, playlists, browser bookmarks and history), game saves with Ludusavi plus metadata on when and how each game was played, the old registry, and a list of the software that was installed. Software, drivers, Windows settings and credentials are not kept. Use this whenever the user wants to back up game saves, clean up or delete an old drive or a copy of one, retire or reinstall a Windows install, check that nothing personal is left before deleting, free disk space taken by old backups, find out what was on an old disk, asks whether it's safe to delete an old folder, or wants a history of what they played or browsed over the years, even if they don't name this skill.
 ---
 
 # Drive salvage
@@ -108,6 +108,8 @@ never goes in a repo.
   `add-old-drive`, `add-live`, `gaps`, `preview`, `backup`, `verify`, `index`
 - **`scripts/personal-data.py`** — `inventory`, `copy`, `leftovers`, `check`, `report`
 - **`scripts/overview.py`** — the archive's front page and cross-archive game list
+- **`scripts/activity-history.py`** — what was played and browsed over the years, merged from every drive into
+  Markdown notes: `linux-games`, `games`, `visits`, `browsing`. Dates and counts only
 - **`scripts/probe-disk.py`** — what's on a disk Windows sees no partitions on (admin, read-only)
 - **`scripts/deep-survey.py`** — the closer look after `leftovers`: installs, Recycle Bin, top-level
   folders, portable tools, partly copied profile items
@@ -117,6 +119,7 @@ never goes in a repo.
   (not just settings) there: on the first two drives, it was one each.
 - **`references/retiring-a-drive.md`** — the full procedure, step by step
 - **`references/game-saves.md`** — the archive layout, targets, custom games, the index, restoring
+- **`references/activity-history.md`** — the gaming and browsing histories: sources, settings, limits
 
 Run the scripts with `python <skill>/scripts/<name>.py`. They need only the standard library
 (and robocopy, which ships with Windows).
