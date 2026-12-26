@@ -220,6 +220,26 @@ possible.
   reading. Set in the README's "Python & UV" block. Verified: with `PYTHONIOENCODING` removed,
   `locale.getpreferredencoding(False)` is `utf-8` and `print('→')` works.
 
+## 2026-12-26: git never opens a login window
+
+- **Why:** windows asking for a credential helper kept appearing although every remote is SSH.
+  Git for Windows' system file sets `credential.helper = helper-selector`, and git runs every
+  helper in order, that one first. Its source (git-for-windows/build-extra,
+  `git-extra/git-credential-helper-selector.c`) opens the window unconditionally: it reads no
+  environment variable, so `GCM_INTERACTIVE=never` and `GIT_TERMINAL_PROMPT=0` never stopped it,
+  and the remembered `<no helper>` only preselects a button. Any https request that wants a login
+  opened it, from a shell with a home folder or without. Which program made the requests wasn't
+  seen.
+- **What changed:** both `credential.helper` lines removed (scoop's `etc\gitconfig` and
+  `~/.gitconfig`), `credential.interactive=false` set globally, and the same delivered to every
+  new program through `GIT_CONFIG_COUNT`/`KEY_0`/`VALUE_0` including `git/no-login.gitconfig`,
+  plus `GCM_INTERACTIVE=never` and `GIT_TERMINAL_PROMPT=0` as user variables. No https login was
+  stored, so nothing lost one.
+- **Rejected:** an empty `credential.helper` straight in `GIT_CONFIG_VALUE_0` (an empty variable
+  is easily lost on Windows, and git then stops with "missing config value"); an empty helper
+  list without `credential.interactive=false` (a set `GIT_ASKPASS` still ran); the system file
+  alone (a scoop update restores it).
+
 ## Open items
 
 - **Docker target** (above), once the Linux setup project (`power-user-linux-setup`) has run in
