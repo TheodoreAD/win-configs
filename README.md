@@ -11,6 +11,8 @@ Also in this repo:
   drive before it goes)
 - **[git/gitattributes](git/gitattributes)** — line-ending template for repos
 - **[git/ignore](git/ignore)** — the global gitignore (see "Git defaults" below)
+- **[git/no-login.gitconfig](git/no-login.gitconfig)** — stops git asking for a login (see "Git
+  never opens a login window" below)
 - **[docs/claude-windows-tools.md](docs/claude-windows-tools.md)** — Claude Code's shell, the
   PowerShell profile, aliases and PATH order
 - **[docs/setup-log-2026-11.md](docs/setup-log-2026-11.md)** — what was changed and why, in
@@ -467,6 +469,56 @@ git add --renormalize .
 It stores and checks out text as LF, keeps `.bat`/`.cmd` as CRLF, and marks images, PDFs, fonts,
 archives and Office files binary. Add project-specific binaries at the end (e.g. `*.npy`).
 Everything on Windows used here (VS Code, Notepad, Obsidian, PowerShell 5.1 and 7) handles LF.
+
+### Git never opens a login window
+
+Every repo here is used over SSH and public ones are fetched without a login, so git gets no
+credential helper and may not prompt: a request that needs a login fails in under a second with
+`fatal: unable to get password from user` (`terminal prompts disabled` where no setting below
+reaches). Without this, Git for Windows' system file sets `credential.helper = helper-selector`,
+which opens a window on **every** credential request: it reads no environment variable, and the
+remembered `<no helper>` only preselects a button.
+
+Run from the root of this repo, after "Git defaults":
+
+```shell
+# ============================================================================
+#                             No git login windows
+# ============================================================================
+# The config files, which running programs see at once (--system is scoop's own
+# etc\gitconfig; an exit code of 5 only means there was nothing to remove)
+git config --system --unset-all credential.helper
+git config --global --unset-all credential.helper
+git config --global credential.interactive false
+# The same from the environment, which outlives `scoop update git` and reaches a program
+# whose home folder is empty. It includes a file because an empty variable, which
+# clearing the helper list would need, is easily lost on Windows, and git then stops with
+# "missing config value". These replace any GIT_CONFIG_* variables already set.
+New-Item -ItemType Directory -Force "$HOME\.config\git" | Out-Null
+Copy-Item .\git\no-login.gitconfig "$HOME\.config\git\no-login.gitconfig"
+$NoLogin = "$HOME\.config\git\no-login.gitconfig".Replace("\", "/")
+[Environment]::SetEnvironmentVariable("GIT_CONFIG_KEY_0", "include.path", "User")
+[Environment]::SetEnvironmentVariable("GIT_CONFIG_VALUE_0", $NoLogin, "User")
+[Environment]::SetEnvironmentVariable("GIT_CONFIG_COUNT", "1", "User")
+# For git's and Git Credential Manager's own prompts, should a program replace GIT_CONFIG_*
+[Environment]::SetEnvironmentVariable("GCM_INTERACTIVE", "never", "User")
+[Environment]::SetEnvironmentVariable("GIT_TERMINAL_PROMPT", "0", "User")
+# Check, in a new terminal: no helper is listed after the last empty value
+git config --show-origin --get-all credential.helper
+```
+
+Programs already running keep their old environment until they are restarted. A `scoop update
+git` brings the system file's `helper-selector` back; the variables still override it, and the
+first command above removes it again for programs without them.
+
+To log in by https once, on purpose, add the helper back for that command. The window of Git
+Credential Manager then opens, and later commands find the stored login with the `-c
+credential.helper=manager` part alone:
+
+```shell
+$env:GCM_INTERACTIVE = "auto"; $env:GIT_TERMINAL_PROMPT = "1"
+git -c credential.helper=manager -c credential.interactive=true ls-remote https://<host>/<owner>/<private-repo>
+```
 
 ### Checking a repo for local rules
 
